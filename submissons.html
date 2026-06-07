@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Submission</title>
+
+    <style>
+      #lists {
+        height: auto;
+        width: auto;
+        padding: 10px 25px;
+        box-shadow: 2px 2px 7px black;
+        border-radius: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>All Submissions</h2>
+
+    <ol id="lists"></ol>
+
+    <script>
+      let submission = JSON.parse(localStorage.getItem("contacts") || "[]");
+      let lists = document.getElementById("lists");
+      if (submission.length === 0) {
+        lists.innerHTML = "<li>No submissions found.</li>";
+        lists.style.color = "red";
+      } else {
+        submission.forEach((e, index) => {
+          lists.innerHTML += `<li>${e.name} - ${e.email} - ${e.message}</li>`;
+        });
+      }
+    </script>
+  </body>
+</html>
